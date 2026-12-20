@@ -1,6 +1,10 @@
 task, is_base_model, is_target_model, status, display_name, repo_url, pypi_package, docs_file, license
 
 # object detection base models
+object-detection, 1, 0, completed, SAM 3 (built in), mariogmazza/autodistill/blob/main/docs/base_models/sam3.md, autodistill[sam3], base_models/sam3.md, SAM License
+object-detection, 1, 0, completed, YOLOE-26 (built in), mariogmazza/autodistill/blob/main/docs/base_models/yoloe.md, autodistill[yoloe], base_models/yoloe.md, AGPL-3.0
+object-detection, 1, 0, completed, Qwen3-VL (built in), mariogmazza/autodistill/blob/main/docs/base_models/qwen3-vl.md, autodistill[qwen3-vl], base_models/qwen3-vl.md, Apache-2.0
+object-detection, 1, 0, completed, MM Grounding DINO (built in), mariogmazza/autodistill/blob/main/docs/base_models/mm-grounding-dino.md, autodistill[mm-grounding-dino], base_models/mm-grounding-dino.md, Apache-2.0
 object-detection, 1, 0, completed, DETIC, autodistill/autodistill-detic, autodistill-detic, , MIT
 object-detection, 1, 0, completed, GroundedSAM, autodistill/autodistill-grounded-sam, autodistill-grounded-sam, base_models/groundedsam.md, Apache-2.0
 object-detection, 1, 0, completed, GroundingDINO, autodistill/autodistill-grounding-dino, autodistill-grounding-dino, base_models/groundingdino.md, Apache-2.0
@@ -17,6 +21,8 @@ object-detection, 1, 0, completed, AWS Rekognition, autodistill/autodistill-reko
 object-detection, 1, 0, completed, Google Vision, autodistill/autodistill-gcp-vision, autodistill-gcp-vision, base_models/gcp_vision.md, Apache-2.0
 
 # object detection target models
+object-detection, 0, 1, completed, YOLO26 (built in), mariogmazza/autodistill/blob/main/docs/target_models/yolo26.md, autodistill[yolo26], target_models/yolo26.md, AGPL-3.0
+object-detection, 0, 1, completed, RF-DETR (built in), mariogmazza/autodistill/blob/main/docs/target_models/rfdetr.md, autodistill[rfdetr], target_models/rfdetr.md, Apache-2.0
 object-detection, 0, 1, completed, YOLOv8, autodistill/autodistill-yolov8, autodistill-yolov8, , AGPL-3.0
 object-detection, 0, 1, completed, YOLO-NAS, autodistill/autodistill-yolonas, autodistill-yolonas, , Other
 object-detection, 0, 1, completed, YOLOv5, autodistill/autodistill-yolov5, autodistill-yolov5, , AGPL-3.0
@@ -26,12 +32,16 @@ object-detection, 0, 1, not-started, YOLOv7
 object-detection, 0, 1, not-started, MT-YOLOv6
 
 # instance segmentation base models
+instance-segmentation, 1, 0, completed, SAM 3 (built in), mariogmazza/autodistill/blob/main/docs/base_models/sam3.md, autodistill[sam3], base_models/sam3.md, SAM License
+instance-segmentation, 1, 0, completed, YOLOE-26 (built in), mariogmazza/autodistill/blob/main/docs/base_models/yoloe.md, autodistill[yoloe], base_models/yoloe.md, AGPL-3.0
 instance-segmentation, 1, 0, completed, GroundedSAM, autodistill/autodistill-grounded-sam, autodistill-grounded-sam, base_models/groundedsam.md, Apache-2.0
 instance-segmentation, 1, 0, completed, SAM-CLIP
 instance-segmentation, 1, 0, completed, SegGPT
 instance-segmentation, 1, 0, in-progress, FastSAM
 
 # instance segmentation target models
+instance-segmentation, 0, 1, completed, YOLO26 (built in), mariogmazza/autodistill/blob/main/docs/target_models/yolo26.md, autodistill[yolo26], target_models/yolo26.md, AGPL-3.0
+instance-segmentation, 0, 1, completed, RF-DETR (built in), mariogmazza/autodistill/blob/main/docs/target_models/rfdetr.md, autodistill[rfdetr], target_models/rfdetr.md, Apache-2.0
 instance-segmentation, 0, 1, completed, YOLOv8, autodistill/autodistill-yolov8, autodistill-yolov8, , AGPL-3.0
 instance-segmentation, 0, 1, in-progress, YOLO-NAS, autodistill/autodistill-yolonas, autodistill-yolonas, , Other
 instance-segmentation, 0, 1, in-progress, YOLOv5, autodistill/autodistill-yolov5, autodistill-yolov5, , AGPL-3.0

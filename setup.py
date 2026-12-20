@@ -38,6 +38,13 @@ setuptools.setup(
         ],
     },
     extras_require={
+        # built-in 2026 models (see autodistill/models); install only what you use
+        "sam3": ["torch", "transformers>=5.0"],
+        "qwen3-vl": ["torch", "transformers>=4.57", "accelerate"],
+        "mm-grounding-dino": ["torch", "transformers>=4.55"],
+        "yoloe": ["ultralytics>=8.4.0"],
+        "yolo26": ["ultralytics>=8.4.0"],
+        "rfdetr": ["rfdetr[train]>=1.13"],
         "dev": [
             "flake8",
             "black==22.3.0",
