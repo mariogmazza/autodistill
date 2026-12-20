@@ -109,6 +109,34 @@ As foundation models get better and better they will increasingly be able to aug
 
 Autodistill's Base Models can already create datasets for many common use-cases (and through creative prompting and few-shotting we can expand their utility to many more), but they're not perfect yet. There's still a lot of work to do; this is just the beginning and we'd love your help testing and expanding the capabilities of the system!
 
+## 🆕 2026 model refresh (this fork)
+
+This fork adds six newer models **built into the package** (no plugin repos), each tested:
+
+| Model | Role | Why it's here | License |
+| :-- | :-- | :-- | :-- |
+| [SAM 3](docs/base_models/sam3.md) | Base | Meta's Nov 2025 model (3.1 in Mar 2026): every instance of a text concept, with masks | SAM License |
+| [YOLOE-26](docs/base_models/yoloe.md) | Base | Real-time open-vocabulary detection and segmentation for big folders | AGPL-3.0 |
+| [Qwen3-VL](docs/base_models/qwen3-vl.md) | Base | Vision-language model that boxes objects in documents, drawings and handwriting | Apache-2.0 |
+| [MM Grounding DINO](docs/base_models/mm-grounding-dino.md) | Base | Grounding DINO through Transformers, pip-only install (no CUDA build) | Apache-2.0 |
+| [YOLO26](docs/target_models/yolo26.md) | Target | Newest Ultralytics YOLO (Jan 2026), fast on CPU, boxes or masks | AGPL-3.0 |
+| [RF-DETR](docs/target_models/rfdetr.md) | Target | Real-time DETR on DINOv2, boxes or masks, commercial-friendly sizes | Apache-2.0 |
+
+```bash
+pip install "autodistill[sam3,rfdetr] @ git+https://github.com/mariogmazza/autodistill"
+```
+
+```python
+from autodistill.detection import CaptionOntology
+from autodistill.models.sam3 import SAM3
+from autodistill.models.rfdetr import RFDETR
+
+SAM3(CaptionOntology({"house outline": "house"})).label("./images", output_folder="./dataset")
+RFDETR("seg-small").train("./dataset/data.yaml", epochs=50)
+```
+
+They also work from the CLI: `autodistill ./images --base sam3 --target yolo26 --ontology '{"house outline": "house"}'`. See [the 2026 model refresh guide](docs/whats-new-2026.md) for which one to pick.
+
 ## 💿 Installation
 
 Autodistill is modular. You'll need to install the `autodistill` package (which defines the interfaces for the above concepts) along with [Base Model and Target Model plugins](#-available-models) (which implement specific models).
@@ -243,49 +271,58 @@ tasks first but plan to launch classification support soon! In the future, we ho
 
 ### object detection
 
-|                                                   base / target                                                    | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLO-NAS](https://github.com/autodistill/autodistill-yolonas) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) | [DETR](https://github.com/autodistill/autodistill-detr) | YOLOv6 | YOLOv7 | MT-YOLOv6 |
-| :----------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------: | :------------------------------------------------------------: | :---------------------------------------------------------: | :-----------------------------------------------------: | :----: | :----: | :-------: |
-|                    [Grounded SAM 2](https://github.com/autodistill/autodistill-grounded-sam-2)                     |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                             [DETIC](https://github.com/autodistill/autodistill-detic)                              |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                       [GroundedSAM](https://github.com/autodistill/autodistill-grounded-sam)                       |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                     [GroundingDINO](https://github.com/autodistill/autodistill-grounding-dino)                     |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                           [OWL-ViT](https://github.com/autodistill/autodistill-owl-vit)                            |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                          [SAM-CLIP](https://github.com/autodistill/autodistill-sam-clip)                           |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                           [LLaVA-1.5](https://github.com/autodistill/autodistill-llava)                            |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                          [Kosmos-2](https://github.com/autodistill/autodistill-kosmos-2)                           |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                             [OWLv2](https://github.com/autodistill/autodistill-owlv2)                              |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-| [Roboflow Universe Models (50k+ pre-trained models)](https://github.com/autodistill/autodistill-roboflow-universe) |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                             [CoDet](https://github.com/autodistill/autodistill-codet)                              |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                   [Azure Custom Vision](https://github.com/autodistill/autodistill-azure-vision)                   |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                     [AWS Rekognition](https://github.com/autodistill/autodistill-rekognition)                      |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
-|                       [Google Vision](https://github.com/autodistill/autodistill-gcp-vision)                       |                             ✅                              |                               ✅                               |                             ✅                              |                           ✅                            |   🚧   |        |           |
+| base / target | [YOLO26 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/target_models/yolo26.md) | [RF-DETR (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/target_models/rfdetr.md) | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLO-NAS](https://github.com/autodistill/autodistill-yolonas) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) | [DETR](https://github.com/autodistill/autodistill-detr) | YOLOv6 | YOLOv7 | MT-YOLOv6 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [SAM 3 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/sam3.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [YOLOE-26 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/yoloe.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Qwen3-VL (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/qwen3-vl.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [MM Grounding DINO (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/mm-grounding-dino.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Grounded SAM 2](https://github.com/autodistill/autodistill-grounded-sam-2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [DETIC](https://github.com/autodistill/autodistill-detic) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [GroundedSAM](https://github.com/autodistill/autodistill-grounded-sam) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [GroundingDINO](https://github.com/autodistill/autodistill-grounding-dino) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [OWL-ViT](https://github.com/autodistill/autodistill-owl-vit) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [SAM-CLIP](https://github.com/autodistill/autodistill-sam-clip) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [LLaVA-1.5](https://github.com/autodistill/autodistill-llava) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Kosmos-2](https://github.com/autodistill/autodistill-kosmos-2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [OWLv2](https://github.com/autodistill/autodistill-owlv2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Roboflow Universe Models (50k+ pre-trained models)](https://github.com/autodistill/autodistill-roboflow-universe) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [CoDet](https://github.com/autodistill/autodistill-codet) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Azure Custom Vision](https://github.com/autodistill/autodistill-azure-vision) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [AWS Rekognition](https://github.com/autodistill/autodistill-rekognition) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+| [Google Vision](https://github.com/autodistill/autodistill-gcp-vision) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |  |  |
+
 
 ### instance segmentation
 
-|                             base / target                              | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLO-NAS](https://github.com/autodistill/autodistill-yolonas) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) | YOLOv7 | Segformer |
-| :--------------------------------------------------------------------: | :---------------------------------------------------------: | :------------------------------------------------------------: | :---------------------------------------------------------: | :----: | :-------: |
-| [GroundedSAM](https://github.com/autodistill/autodistill-grounded-sam) |                             ✅                              |                               🚧                               |                             🚧                              |        |           |
-|                                SAM-CLIP                                |                             ✅                              |                               🚧                               |                             🚧                              |        |           |
-|                                 SegGPT                                 |                             ✅                              |                               🚧                               |                             🚧                              |        |           |
-|                                FastSAM                                 |                             🚧                              |                               🚧                               |                             🚧                              |        |           |
+| base / target | [YOLO26 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/target_models/yolo26.md) | [RF-DETR (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/target_models/rfdetr.md) | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLO-NAS](https://github.com/autodistill/autodistill-yolonas) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) | YOLOv7 | Segformer |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [SAM 3 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/sam3.md) | ✅ | ✅ | ✅ | 🚧 | 🚧 |  |  |
+| [YOLOE-26 (built in)](https://github.com/mariogmazza/autodistill/blob/main/docs/base_models/yoloe.md) | ✅ | ✅ | ✅ | 🚧 | 🚧 |  |  |
+| [GroundedSAM](https://github.com/autodistill/autodistill-grounded-sam) | ✅ | ✅ | ✅ | 🚧 | 🚧 |  |  |
+| SAM-CLIP | ✅ | ✅ | ✅ | 🚧 | 🚧 |  |  |
+| SegGPT | ✅ | ✅ | ✅ | 🚧 | 🚧 |  |  |
+| FastSAM | 🚧 | 🚧 | 🚧 | 🚧 | 🚧 |  |  |
+
 
 ### classification
 
-|                                 base / target                                  | [ViT](https://github.com/autodistill/autodistill-vit) | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) |
-| :----------------------------------------------------------------------------: | :---------------------------------------------------: | :---------------------------------------------------------: | :---------------------------------------------------------: |
-|            [CLIP](https://github.com/autodistill/autodistill-clip)             |                          ✅                           |                             ✅                              |                             🚧                              |
-|        [MetaCLIP](https://github.com/autodistill/autodistill-metaclip)         |                          ✅                           |                             ✅                              |                             🚧                              |
-|          [DINOv2](https://github.com/autodistill/autodistill-dinov2)           |                          ✅                           |                             ✅                              |                             🚧                              |
-|            [BLIP](https://github.com/autodistill/autodistill-blip)             |                          ✅                           |                             ✅                              |                             🚧                              |
-|           [ALBEF](https://github.com/autodistill/autodistill-albef)            |                          ✅                           |                             ✅                              |                             🚧                              |
-|         [FastViT](https://github.com/autodistill/autodistill-fastvit)          |                          ✅                           |                             ✅                              |                             🚧                              |
-|          [AltCLIP](https://github.com/autodistill/autodistill-altcip)          |                          ✅                           |                             ✅                              |                             🚧                              |
-|          [EvaCLIP](https://github.com/lab176344/autodistill-evaclip)           |                          ✅                           |                             ✅                              |                             🚧                              |
-| [Gemini](https://github.com/https://github.com/autodistill/autodistill-gemini) |                          ✅                           |                             ✅                              |                             🚧                              |
-|                                      Fuyu                                      |                          🚧                           |                             🚧                              |                             🚧                              |
-|                                 Open Flamingo                                  |                          🚧                           |                             🚧                              |                             🚧                              |
-|                                     GPT-4                                      |                                                       |                                                             |                                                             |
-|                                     PaLM-2                                     |                                                       |                                                             |                                                             |
+| base / target | [ViT](https://github.com/autodistill/autodistill-vit) | [YOLOv8](https://github.com/autodistill/autodistill-yolov8) | [YOLOv5](https://github.com/autodistill/autodistill-yolov5) |
+|:---:|:---:|:---:|:---:|
+| [CLIP](https://github.com/autodistill/autodistill-clip) | ✅ | ✅ | 🚧 |
+| [MetaCLIP](https://github.com/autodistill/autodistill-metaclip) | ✅ | ✅ | 🚧 |
+| [DINOv2](https://github.com/autodistill/autodistill-dinov2) | ✅ | ✅ | 🚧 |
+| [BLIP](https://github.com/autodistill/autodistill-blip) | ✅ | ✅ | 🚧 |
+| [ALBEF](https://github.com/autodistill/autodistill-albef) | ✅ | ✅ | 🚧 |
+| [FastViT](https://github.com/autodistill/autodistill-fastvit) | ✅ | ✅ | 🚧 |
+| [AltCLIP](https://github.com/autodistill/autodistill-altcip) | ✅ | ✅ | 🚧 |
+| [EvaCLIP](https://github.com/lab176344/autodistill-evaclip) | ✅ | ✅ | 🚧 |
+| [Gemini](https://github.com/https://github.com/autodistill/autodistill-gemini) | ✅ | ✅ | 🚧 |
+| Fuyu | 🚧 | 🚧 | 🚧 |
+| Open Flamingo | 🚧 | 🚧 | 🚧 |
+| GPT-4 |  |  |  |
+| PaLM-2 |  |  |  |
+
 
 ## Roboflow Model Deployment Support
 

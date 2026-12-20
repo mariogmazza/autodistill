@@ -1,6 +1,8 @@
 import importlib
 import os
 
+from autodistill.models import BUILTIN_MODELS
+
 AUTODISTILL_MODULES = [
     ("grounded_sam", "GroundedSAM"),
     ("grounding_dino", "GroundingDINO"),
@@ -31,7 +33,28 @@ AUTODISTILL_MODULES = [
     ("vlpart", "VLPart"),
 ]
 
-PACKAGE_NAMES = [i[0] for i in AUTODISTILL_MODULES]
+PACKAGE_NAMES = [i[0] for i in AUTODISTILL_MODULES] + list(BUILTIN_MODELS)
+
+
+def is_builtin_model(module_name: str) -> bool:
+    """
+    Checks whether a model ships inside this package (no plugin install needed).
+    """
+    return module_name in BUILTIN_MODELS
+
+
+def import_builtin_model(module_name: str):
+    """
+    Imports a built-in model. Returns the class for base models, or an instance
+    built with its default argument for target models, like plugin entries do.
+    """
+    module_path, class_name, default_argument = BUILTIN_MODELS[module_name]
+    model_class = getattr(importlib.import_module(module_path), class_name)
+
+    if default_argument is not None:
+        return model_class(default_argument)
+
+    return model_class
 
 
 def is_module_installed(module_name: str) -> bool:
@@ -69,6 +92,9 @@ def import_requisite_module(module_name: str, noninteractive_install: bool = Fal
             f"Module {module_name} not found. Please choose from the following modules: {PACKAGE_NAMES}"
         )
         exit()
+
+    if is_builtin_model(module_name):
+        return import_builtin_model(module_name)
 
     if not is_module_installed(module_name):
         if noninteractive_install:

@@ -27,6 +27,7 @@ nav:
     - Quickstart: quickstart.md
     - Supported Models: supported-models.md
     - What Model Should I Use?: what-model-should-i-use.md
+    - 2026 Model Refresh: whats-new-2026.md
     - Popular Models:
       - Grounded SAM 2: base_models/grounded-sam-2.md
       - Grounded SAM: base_models/groundedsam.md
@@ -37,6 +38,10 @@ nav:
     - Detection and Segmentation:
       - Base Models:
         - CoDet: base_models/codet.md
+        - MM Grounding DINO: base_models/mm-grounding-dino.md
+        - Qwen3-VL: base_models/qwen3-vl.md
+        - SAM 3: base_models/sam3.md
+        - YOLOE-26: base_models/yoloe.md
         - DETIC: base_models/detic.md
         - EfficientSAM: base_models/efficientsam.md
         - Efficient YOLO-World: base_models/efficient-yolo-world.md
@@ -56,6 +61,8 @@ nav:
         - YOLO-World: base_models/yolo-world.md
       - Target Models:
         - DETR: target_models/detr.md
+        - RF-DETR: target_models/rfdetr.md
+        - YOLO26: target_models/yolo26.md
         - Florence-2: target_models/florence2.md
         - PaliGemma: base_models/paligemma.md
         - YOLOv5: target_models/yolov5.md
