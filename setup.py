@@ -26,7 +26,12 @@ setuptools.setup(
         "tqdm",
         "Pillow>=7.1.2",
         "PyYAML>=5.3.1",
-        "click"
+        "click",
+        # Imported directly by autodistill.cli, autodistill.helpers and
+        # the detection base model; missing here, a setup.py-only install
+        # produced a CLI that failed on import.
+        "roboflow",
+        "scikit-learn"
     ],
     # allow models.csv in package
     include_package_data=True,
