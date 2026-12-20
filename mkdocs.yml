@@ -28,6 +28,7 @@ nav:
     - Supported Models: supported-models.md
     - What Model Should I Use?: what-model-should-i-use.md
     - 2026 Model Refresh: whats-new-2026.md
+    - Beyond the 2026 Refresh: beyond-2026-refresh.md
     - Popular Models:
       - Grounded SAM 2: base_models/grounded-sam-2.md
       - Grounded SAM: base_models/groundedsam.md
@@ -39,6 +40,7 @@ nav:
       - Base Models:
         - CoDet: base_models/codet.md
         - MM Grounding DINO: base_models/mm-grounding-dino.md
+        - Molmo 3: base_models/molmo3.md
         - Qwen3-VL: base_models/qwen3-vl.md
         - SAM 3: base_models/sam3.md
         - YOLOE-26: base_models/yoloe.md

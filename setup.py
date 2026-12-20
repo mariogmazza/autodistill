@@ -47,6 +47,7 @@ setuptools.setup(
         "sam3": ["torch", "transformers>=5.0"],
         "qwen3-vl": ["torch", "transformers>=4.57", "accelerate"],
         "mm-grounding-dino": ["torch", "transformers>=4.55"],
+        "molmo3": ["torch", "transformers>=5.26"],
         "yoloe": ["ultralytics>=8.4.0"],
         "yolo26": ["ultralytics>=8.4.0"],
         "rfdetr": ["rfdetr[train]>=1.13"],

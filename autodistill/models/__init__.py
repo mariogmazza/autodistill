@@ -10,6 +10,7 @@ Each model lives in its own module and imports its heavy dependencies
 BUILTIN_MODELS = {
     # name: (module, class, default constructor argument or None)
     "sam3": ("autodistill.models.sam3", "SAM3", None),
+    "molmo3": ("autodistill.models.molmo3", "Molmo3", None),
     "yoloe": ("autodistill.models.yoloe", "YOLOE", None),
     "qwen3_vl": ("autodistill.models.qwen3_vl", "Qwen3VL", None),
     "mm_grounding_dino": (
