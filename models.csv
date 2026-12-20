@@ -68,3 +68,5 @@ classification, 1, 0, not-started, PaLM-2
 classification, 0, 1, completed, ViT, autodistill/autodistill-vit, autodistill-vit, , Apache-2.0
 classification, 0, 1, completed, YOLOv8, autodistill/autodistill-yolov8, autodistill-yolov8, , AGPL-3.0
 classification, 0, 1, in-progress, YOLOv5, autodistill/autodistill-yolov5, autodistill-yolov5, , AGPL-3.0
+object-detection, 1, 0, completed, Molmo 3 (built in), mariogmazza/autodistill/blob/main/docs/base_models/molmo3.md, autodistill[molmo3], base_models/molmo3.md, Apache-2.0
+instance-segmentation, 1, 0, completed, Molmo 3 (built in), mariogmazza/autodistill/blob/main/docs/base_models/molmo3.md, autodistill[molmo3], base_models/molmo3.md, Apache-2.0
